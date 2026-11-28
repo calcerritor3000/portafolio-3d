@@ -32,6 +32,8 @@ export const links = {
   email: 'calcerradasanchezjorge@gmail.com',
   cv: 'https://jorge-calcerrada.expo.app/cv-jorge-calcerrada.pdf',
   classic: 'https://jorge-calcerrada.expo.app/',
+  // Acceso rápido a los proyectos en la web clásica, sin 3D (para quien tiene prisa o un equipo lento)
+  projects: 'https://jorge-calcerrada.expo.app/#proyectos',
 }
 
 export const projects = [

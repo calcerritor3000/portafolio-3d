@@ -476,3 +476,15 @@ kbd {
 }
 
 .hud__pill--gold { border-color: rgba(252, 211, 77, 0.6); box-shadow: 0 0 16px rgba(252, 211, 77, 0.35); }
+
+/* Acceso rápido a los proyectos sin 3D, visible desde el primer segundo de carga */
+.loader__skip {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 14px;
+  color: inherit;
+  opacity: 0.85;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.loader__skip:hover { opacity: 1; }

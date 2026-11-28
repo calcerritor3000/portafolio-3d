@@ -80,7 +80,7 @@ export default function Loader({ webgl }) {
         {!webgl ? (
           <div className="loader__notice">
             <p>Tu navegador no puede mostrar la escena 3D (WebGL no disponible).</p>
-            <a className="btn btn--primary" href={links.classic}>Ver portafolio clásico</a>
+            <a className="btn btn--primary" href={links.projects}>Ver mis proyectos sin 3D</a>
           </div>
         ) : (
           <>
@@ -94,8 +94,7 @@ export default function Loader({ webgl }) {
 
             {isTouchOnly && (
               <div className="loader__notice">
-                <p>En móvil se juega con un joystick (izquierda) y botones (derecha). Si prefieres algo rápido, tienes la versión clásica.</p>
-                <a className="btn btn--primary" href={links.classic}>Ver portafolio clásico</a>
+                <p>En móvil se juega con un joystick (izquierda) y botones (derecha). Si prefieres algo rápido, abajo tienes los proyectos sin 3D.</p>
               </div>
             )}
 
@@ -103,6 +102,7 @@ export default function Loader({ webgl }) {
               {ready ? 'Entrar a mi habitación' : 'Cargando…'}
             </button>
             {ready && !isTouchOnly && <p className="loader__hint">o pulsa Enter</p>}
+            <a className="loader__skip" href={links.projects}>¿Con prisa? Ver mis proyectos sin 3D →</a>
           </>
         )}
       </div>

@@ -72,8 +72,8 @@ export default function Hud() {
         <button className="hud__pill" onClick={() => setPanel(panel === 'settings' ? null : 'settings')} aria-label="Ajustes">
           <IconGear />
         </button>
-        <a className="hud__pill hud__pill--hide-sm" href={links.classic}>
-          ← Versión clásica
+        <a className="hud__pill hud__pill--hide-sm" href={links.projects}>
+          Proyectos sin 3D →
         </a>
       </div>
       {panel === 'settings' && <SettingsPanel onClose={() => setPanel(null)} />}
@@ -191,8 +191,8 @@ function SettingsPanel({ onClose }) {
       <Row label="Hora del día" value={s.timeOfDay === 'night' ? 'Noche' : 'Día'} onClick={s.toggleTime} />
       <Row label="Música" value={s.music ? 'Sí' : 'No'} onClick={() => s.setMusic(!s.music)} />
       <Row label="Efectos de sonido" value={s.muted ? 'No' : 'Sí'} onClick={s.toggleMute} />
-      <a className="panel__row" href={links.classic}>
-        <span>Versión clásica del portafolio</span>
+      <a className="panel__row" href={links.projects}>
+        <span>Ver proyectos sin 3D</span>
         <span className="panel__value">↗</span>
       </a>
     </div>
