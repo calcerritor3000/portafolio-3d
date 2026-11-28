@@ -14,7 +14,7 @@ const R = ROOM.half
 const T = 0.2 // grosor de muro
 const D = ROOM.doorHalf
 const DH = ROOM.doorHeight
-const BOOK_COLORS = ['#8b8bff', '#e07a5f', '#81b29a', '#f2cc8f', '#6d6aa8', '#c97b9a', '#5fa8d3']
+const BOOK_COLORS = ['#ff8a4c', '#e07a5f', '#81b29a', '#f2cc8f', '#a0705a', '#c97b9a', '#5fa8d3']
 
 export default function Room() {
   const roof = useRef()
@@ -39,7 +39,7 @@ export default function Room() {
         </mesh>
         <mesh rotation-x={-Math.PI / 2} position={[-0.4, 0.02, 0.9]} receiveShadow>
           <planeGeometry args={[3.4, 2.4]} />
-          <meshStandardMaterial color="#3b3360" />
+          <meshStandardMaterial color="#6b3a26" />
         </mesh>
 
         {/* Pared del fondo con hueco de puerta */}
@@ -60,8 +60,8 @@ export default function Room() {
         ))}
         <CuboidCollider position={[-2.4, 0.39, -3.95]} args={[1.2, 0.39, 0.45]} />
         {/* Monitor */}
-        <Solid position={[-2.4, 0.86, -4.2]} size={[0.08, 0.18, 0.08]} color="#2a2738" collider={false} />
-        <Solid position={[-2.4, 1.3, -4.22]} size={[1.3, 0.76, 0.05]} color="#2a2738" collider={false} />
+        <Solid position={[-2.4, 0.86, -4.2]} size={[0.08, 0.18, 0.08]} color="#2b2924" collider={false} />
+        <Solid position={[-2.4, 1.3, -4.22]} size={[1.3, 0.76, 0.05]} color="#2b2924" collider={false} />
         <mesh position={[-2.4, 1.3, -4.19]}>
           <planeGeometry args={[1.22, 0.68]} />
           <meshBasicMaterial color="#110e1c" />
@@ -81,7 +81,7 @@ export default function Room() {
           </Label>
         </group>
         {/* Teclado, portátil y taza */}
-        <Solid position={[-2.4, 0.785, -3.7]} size={[0.6, 0.025, 0.18]} color="#3a3650" collider={false} />
+        <Solid position={[-2.4, 0.785, -3.7]} size={[0.6, 0.025, 0.18]} color="#3a3730" collider={false} />
         <Solid position={[-1.6, 0.785, -3.85]} size={[0.5, 0.02, 0.35]} color="#9aa0b5" collider={false} />
         <mesh position={[-1.6, 0.93, -4.03]} rotation-x={-0.25}>
           <boxGeometry args={[0.5, 0.32, 0.015]} />
@@ -133,8 +133,8 @@ export default function Room() {
 
         {/* Cama */}
         <Solid position={[3.75, 0.22, 1.9]} size={[1.4, 0.44, 2.3]} color={theme.woodDark} />
-        <Solid position={[3.75, 0.5, 2.1]} size={[1.3, 0.14, 1.9]} color="#4b4580" collider={false} />
-        <Solid position={[3.75, 0.52, 0.95]} size={[1.0, 0.16, 0.38]} color="#e8e6f2" collider={false} />
+        <Solid position={[3.75, 0.5, 2.1]} size={[1.3, 0.14, 1.9]} color="#3f5a45" collider={false} />
+        <Solid position={[3.75, 0.52, 0.95]} size={[1.0, 0.16, 0.38]} color="#f3f0e8" collider={false} />
 
         {/* Planta */}
         <mesh position={[-3.9, 0.25, 3.9]} castShadow>
@@ -179,11 +179,11 @@ export default function Room() {
         <CuboidCollider args={[0.28, 0.45, 0.28]} position={[0, -0.05, 0]} mass={1} />
         <mesh position-y={-0.05} castShadow>
           <boxGeometry args={[0.55, 0.08, 0.55]} />
-          <meshStandardMaterial color="#2a2738" />
+          <meshStandardMaterial color="#2b2924" />
         </mesh>
         <mesh position={[0, 0.33, 0.25]} castShadow>
           <boxGeometry args={[0.55, 0.7, 0.07]} />
-          <meshStandardMaterial color="#2a2738" />
+          <meshStandardMaterial color="#2b2924" />
         </mesh>
         <mesh position-y={-0.27}>
           <cylinderGeometry args={[0.04, 0.04, 0.38, 8]} />
@@ -207,24 +207,24 @@ export default function Room() {
       <group ref={roof} visible={false}>
         <mesh position={[0, H + 0.08, 0]} castShadow>
           <boxGeometry args={[R * 2 + 0.9, 0.16, R * 2 + 0.9]} />
-          <meshStandardMaterial color="#3d3555" />
+          <meshStandardMaterial color="#3b3832" />
         </mesh>
         <mesh position={[0, H + 0.2, 0]}>
           <boxGeometry args={[R * 2 + 0.5, 0.1, R * 2 + 0.5]} />
-          <meshStandardMaterial color="#4a4166" />
+          <meshStandardMaterial color="#4a463e" />
         </mesh>
         <mesh position={[2.6, H + 0.75, 1.6]} castShadow>
           <boxGeometry args={[0.6, 1.1, 0.6]} />
           <meshStandardMaterial color="#6b5a7a" />
         </mesh>
-        <Sparkles position={[2.6, H + 1.9, 1.6]} count={10} scale={[0.6, 1.6, 0.6]} size={6} speed={0.4} color="#9a96b0" opacity={0.6} />
+        <Sparkles position={[2.6, H + 1.9, 1.6]} count={10} scale={[0.6, 1.6, 0.6]} size={6} speed={0.4} color="#c2bdb0" opacity={0.6} />
       </group>
 
       {/* Exterior: farol del porche, felpudo y ventana iluminada */}
       <group position={[1.35, 2.0, -R - T - 0.08]}>
         <mesh>
           <boxGeometry args={[0.18, 0.28, 0.16]} />
-          <meshStandardMaterial color="#2a2738" />
+          <meshStandardMaterial color="#2b2924" />
         </mesh>
         <mesh position-z={-0.085}>
           <planeGeometry args={[0.12, 0.2]} />

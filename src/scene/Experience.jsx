@@ -190,13 +190,13 @@ function Lights() {
   })
   return (
     <>
-      <hemisphereLight ref={hemi} args={['#8d8ad0', '#2a2238', 1.45]} />
+      <hemisphereLight ref={hemi} args={['#b9b2a0', '#2b2a24', 1.45]} />
       <ambientLight intensity={0.2} />
       <directionalLight
         ref={light}
         castShadow={quality === 'high'}
         intensity={1.7}
-        color="#dcd9ff"
+        color="#ffe9d1"
         shadow-mapSize={[1024, 1024]}
         shadow-camera-left={-16}
         shadow-camera-right={16}

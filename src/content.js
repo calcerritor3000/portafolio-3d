@@ -89,10 +89,10 @@ export const avatar = {
   colors: {
     skin: '#e3b892',
     hair: '#2b2018',
-    top: '#8b8bff',
-    topDetail: '#e8e6f2',
-    pants: '#2d2b45',
-    shoes: '#3a3650',
+    top: '#ff8a4c',
+    topDetail: '#f3f0e8',
+    pants: '#2d2b26',
+    shoes: '#3a3730',
   },
 }
 

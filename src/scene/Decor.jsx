@@ -26,7 +26,7 @@ export default function Decor() {
 }
 
 // ---------- Agua animada (fuente y estanque) ----------
-function WaterMaterial({ color = '#3b4f9e', deep = '#1d2552' }) {
+function WaterMaterial({ color = '#3b4f9e', deep = '#1d3340' }) {
   const ref = useRef()
   const uniforms = useMemo(
     () => ({ uTime: { value: 0 }, uA: { value: new Color(color) }, uB: { value: new Color(deep) }, uC: { value: new Color(theme.accent) } }),
@@ -68,7 +68,7 @@ function Fountain() {
       </RigidBody>
       <mesh position-y={0.25} castShadow receiveShadow>
         <cylinderGeometry args={[1.95, 2.05, 0.5, 20]} />
-        <meshStandardMaterial color="#5a5373" flatShading />
+        <meshStandardMaterial color="#5d5850" flatShading />
       </mesh>
       <mesh position-y={0.51} rotation-x={-Math.PI / 2}>
         <circleGeometry args={[1.75, 32]} />
@@ -76,11 +76,11 @@ function Fountain() {
       </mesh>
       <mesh position-y={0.85}>
         <cylinderGeometry args={[0.22, 0.32, 0.8, 10]} />
-        <meshStandardMaterial color="#6b6388" flatShading />
+        <meshStandardMaterial color="#6f6a5e" flatShading />
       </mesh>
       <mesh position-y={1.3} castShadow>
         <cylinderGeometry args={[0.75, 0.35, 0.2, 14]} />
-        <meshStandardMaterial color="#6b6388" flatShading />
+        <meshStandardMaterial color="#6f6a5e" flatShading />
       </mesh>
       <mesh position-y={1.41} rotation-x={-Math.PI / 2}>
         <circleGeometry args={[0.68, 20]} />
@@ -95,7 +95,7 @@ function Fountain() {
         <cylinderGeometry args={[0.72, 0.95, 0.9, 20, 1, true]} />
         <meshBasicMaterial color="#9fb0ff" transparent opacity={0.13} side={2} depthWrite={false} />
       </mesh>
-      <Sparkles position-y={1.5} count={30} scale={[1.8, 1.4, 1.8]} size={2.2} speed={1.4} color="#cfd8ff" />
+      <Sparkles position-y={1.5} count={30} scale={[1.8, 1.4, 1.8]} size={2.2} speed={1.4} color="#e8ecf0" />
     </group>
   )
 }
@@ -109,7 +109,7 @@ function Bench({ position, rotation = 0 }) {
       {[-0.65, 0.65].map((x) => (
         <mesh key={x} position={[x, 0.22, 0]} castShadow>
           <boxGeometry args={[0.08, 0.44, 0.5]} />
-          <meshStandardMaterial color="#2f2a3d" />
+          <meshStandardMaterial color="#2f2c26" />
         </mesh>
       ))}
       {[-0.15, 0, 0.15].map((z) => (
@@ -166,7 +166,7 @@ function Campfire() {
         return (
           <mesh key={i} position={[Math.cos(a) * 0.7, 0.08, Math.sin(a) * 0.7]} rotation={[i, i * 2, 0]} castShadow>
             <dodecahedronGeometry args={[0.14, 0]} />
-            <meshStandardMaterial color="#59536b" flatShading />
+            <meshStandardMaterial color="#5c5850" flatShading />
           </mesh>
         )
       })}
@@ -222,14 +222,14 @@ function Pond() {
       </RigidBody>
       <mesh rotation-x={-Math.PI / 2} position-y={0.04}>
         <circleGeometry args={[3.8, 40]} />
-        <WaterMaterial color="#2f4a7a" deep="#141b3a" />
+        <WaterMaterial color="#2f4a7a" deep="#14232b" />
       </mesh>
       {Array.from({ length: 22 }, (_, i) => {
         const a = (i / 22) * Math.PI * 2
         return (
           <mesh key={i} position={[Math.cos(a) * 3.95, 0.1, Math.sin(a) * 3.95]} rotation={[i, i * 3, 0]} castShadow>
             <dodecahedronGeometry args={[0.24 + (i % 3) * 0.06, 0]} />
-            <meshStandardMaterial color={i % 2 ? '#5a5373' : '#4a4560'} flatShading />
+            <meshStandardMaterial color={i % 2 ? '#5d5850' : '#55524a'} flatShading />
           </mesh>
         )
       })}
@@ -286,7 +286,7 @@ function FlowerBeds() {
           </mesh>
           <mesh position-y={0.3}>
             <icosahedronGeometry args={[0.065, 0]} />
-            <meshBasicMaterial color={['#f472b6', '#f5b84a', theme.accent, '#f4f2fb'][(i + (s > 0 ? 1 : 0)) % 4]} />
+            <meshBasicMaterial color={['#f472b6', '#f5b84a', theme.accent, '#f6f3ec'][(i + (s > 0 ? 1 : 0)) % 4]} />
           </mesh>
         </group>
       ))}
@@ -294,12 +294,12 @@ function FlowerBeds() {
       {Array.from({ length: 8 }, (_, i) => (
         <mesh key={i} position={[-1.3 + i * 0.37, 0.3, 0.75]} castShadow>
           <boxGeometry args={[0.06, 0.6, 0.04]} />
-          <meshStandardMaterial color="#e9e6f5" />
+          <meshStandardMaterial color="#ece8de" />
         </mesh>
       ))}
       <mesh position={[0, 0.42, 0.75]}>
         <boxGeometry args={[2.7, 0.05, 0.03]} />
-        <meshStandardMaterial color="#e9e6f5" />
+        <meshStandardMaterial color="#ece8de" />
       </mesh>
       <RigidBody type="fixed" colliders={false}>
         <CuboidCollider args={[1.35, 0.4, 0.75]} position-y={0.4} />
@@ -379,8 +379,8 @@ function Instances({ items, matrix, color, castShadow, children }) {
 }
 
 const GRASS = ['#2f4a46', '#33524a', '#3a4a63', '#2d4338']
-const FLOWERS = ['#f472b6', '#f5b84a', '#8b8bff', '#f4f2fb', '#7dd3fc']
-const SHROOMS = ['#7dd3fc', '#c4b5fd', '#f0abfc', '#86efac']
+const FLOWERS = ['#f472b6', '#f5b84a', '#ff8a4c', '#f6f3ec', '#7dd3fc']
+const SHROOMS = ['#7dd3fc', '#fdba74', '#f0abfc', '#86efac']
 
 function Scatter() {
   const high = useGame((s) => s.quality === 'high')
@@ -448,7 +448,7 @@ function Scatter() {
         }}
       >
         <cylinderGeometry args={[0.03, 0.04, 0.2, 5]} />
-        <meshStandardMaterial color="#e9e6f5" />
+        <meshStandardMaterial color="#ece8de" />
       </Instances>
       <Instances
         items={data.shrooms}
@@ -482,7 +482,7 @@ function Scatter() {
           o.rotation.set(r.r * 3, r.t * 6, r.s)
           o.scale.set(0.4 + r.s * 0.6, 0.3 + r.s * 0.4, 0.4 + r.t * 0.6)
         }}
-        color={(r) => (r.t > 0.5 ? '#4a4560' : '#56506d')}
+        color={(r) => (r.t > 0.5 ? '#55524a' : '#5a564e')}
       >
         <dodecahedronGeometry args={[1, 0]} />
         <meshStandardMaterial flatShading roughness={0.9} />
@@ -511,7 +511,7 @@ function SkyBody() {
     <group position={[-34, 42, -105]}>
       <mesh>
         <icosahedronGeometry args={[day ? 6 : 4.5, 2]} />
-        <meshBasicMaterial color={day ? '#fff4c2' : '#efeaff'} fog={false} toneMapped={false} />
+        <meshBasicMaterial color={day ? '#fff4c2' : '#f6f1e6'} fog={false} toneMapped={false} />
       </mesh>
       <Billboard>
         <mesh>

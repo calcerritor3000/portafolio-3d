@@ -270,11 +270,11 @@ function Lamps() {
         <group key={`${x},${z}`} position={[x, 0, z]}>
           <mesh position-y={1.1} castShadow>
             <cylinderGeometry args={[0.05, 0.08, 2.2, 6]} />
-            <meshStandardMaterial color="#2a2738" />
+            <meshStandardMaterial color="#2b2924" />
           </mesh>
           <mesh position-y={2.3}>
             <icosahedronGeometry args={[0.16, 0]} />
-            <meshBasicMaterial color="#cfcfff" toneMapped={false} />
+            <meshBasicMaterial color="#f3f0e8" toneMapped={false} />
           </mesh>
           <mesh rotation-x={-Math.PI / 2} position-y={0.03}>
             <circleGeometry args={[1.4, 24]} />

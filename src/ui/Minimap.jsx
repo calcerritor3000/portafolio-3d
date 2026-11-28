@@ -53,8 +53,8 @@ function placeName(x, z) {
 function paintStatic(ctx) {
   // Fondo: degradado nocturno
   const bg = ctx.createLinearGradient(0, 0, 0, H)
-  bg.addColorStop(0, '#1d1830')
-  bg.addColorStop(1, '#120f1c')
+  bg.addColorStop(0, '#1f1e1a')
+  bg.addColorStop(1, '#131311')
   ctx.fillStyle = bg
   ctx.fillRect(0, 0, W, H)
 
@@ -65,7 +65,7 @@ function paintStatic(ctx) {
     const z = BOUNDS.minZ + r() * (BOUNDS.maxZ - BOUNDS.minZ)
     if (!isFree(x, z, 1.4)) continue
     const tone = r()
-    ctx.fillStyle = tone < 0.33 ? 'rgba(61,79,120,0.4)' : tone < 0.66 ? 'rgba(75,63,122,0.36)' : 'rgba(54,90,107,0.36)'
+    ctx.fillStyle = tone < 0.33 ? 'rgba(63,90,69,0.4)' : tone < 0.66 ? 'rgba(79,97,65,0.36)' : 'rgba(54,89,79,0.36)'
     ctx.beginPath()
     ctx.arc(sx(x), py(z), 1.4 + r() * 1.6, 0, Math.PI * 2)
     ctx.fill()
@@ -102,11 +102,11 @@ function paintStatic(ctx) {
   }
   ctx.lineCap = 'round'
   ctx.lineJoin = 'round'
-  ctx.strokeStyle = 'rgba(232,230,242,0.16)'
+  ctx.strokeStyle = 'rgba(243, 240, 232,0.16)'
   ctx.lineWidth = 6
   paths()
   ctx.setLineDash([3, 4])
-  ctx.strokeStyle = 'rgba(232,230,242,0.45)'
+  ctx.strokeStyle = 'rgba(243, 240, 232,0.45)'
   ctx.lineWidth = 1
   paths()
   ctx.setLineDash([])
@@ -121,7 +121,7 @@ function paintStatic(ctx) {
     ctx.fill()
     ctx.stroke()
   }
-  zone(-4.6, 4.6, -4.6, 4.6, 'rgba(217,212,230,0.4)', 'rgba(255,255,255,0.6)')
+  zone(-4.6, 4.6, -4.6, 4.6, 'rgba(233,228,216,0.4)', 'rgba(255,255,255,0.6)')
   zone(-22.5, -8.5, -30, -17, 'rgba(134,239,172,0.14)', 'rgba(134,239,172,0.5)')
   zone(8.5, 23, -30, -17, 'rgba(245,184,74,0.14)', 'rgba(245,184,74,0.5)')
   zone(PITCH.x1, PITCH.x2, PITCH.z1, PITCH.z2, 'rgba(74,222,128,0.28)', 'rgba(74,222,128,0.7)')
@@ -142,7 +142,7 @@ function paintStatic(ctx) {
       ctx.stroke()
     }
   }
-  circle(PLAZA, 5.5, 'rgba(139,139,255,0.25)', 'rgba(139,139,255,0.6)')
+  circle(PLAZA, 5.5, 'rgba(255, 138, 76,0.25)', 'rgba(255, 138, 76,0.6)')
   circle(POND, 3.8, 'rgba(125,211,252,0.4)', 'rgba(125,211,252,0.7)')
   if (HALLOWEEN) circle(GRAVEYARD, 4.6, 'rgba(255,138,31,0.12)', 'rgba(255,138,31,0.55)')
 
@@ -152,7 +152,7 @@ function paintStatic(ctx) {
   ctx.font = `${IS_TOUCH ? 12 : 13}px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif`
   // Cada icono va sobre una chapa oscura para que se lea sobre cualquier fondo
   const icon = (id, x, z) => {
-    ctx.fillStyle = 'rgba(10,8,18,0.75)'
+    ctx.fillStyle = 'rgba(12, 12, 10,0.75)'
     ctx.strokeStyle = 'rgba(255,255,255,0.18)'
     ctx.lineWidth = 1
     ctx.beginPath()
@@ -195,7 +195,7 @@ function paintStatic(ctx) {
   ctx.lineTo(cx - 3, cy)
   ctx.closePath()
   ctx.fill()
-  ctx.fillStyle = '#e8e6f2'
+  ctx.fillStyle = '#f3f0e8'
   ctx.font = '700 7px Inter, sans-serif'
   ctx.fillText('N', cx, cy + 4)
 }
@@ -257,7 +257,7 @@ export default function Minimap() {
       // Barrido de radar centrado en el jugador
       const sweep = (t * 1.4) % (Math.PI * 2)
       const grad = ctx.createRadialGradient(x, y, 0, x, y, 46)
-      grad.addColorStop(0, HALLOWEEN ? 'rgba(255,138,31,0.22)' : 'rgba(139,139,255,0.22)')
+      grad.addColorStop(0, HALLOWEEN ? 'rgba(255,138,31,0.22)' : 'rgba(255, 138, 76,0.22)')
       grad.addColorStop(1, 'rgba(0,0,0,0)')
       ctx.fillStyle = grad
       ctx.beginPath()
@@ -310,7 +310,7 @@ export default function Minimap() {
       ctx.closePath()
       ctx.fill()
       ctx.fillStyle = '#ffffff'
-      ctx.shadowColor = HALLOWEEN ? '#ff8a1f' : '#8b8bff'
+      ctx.shadowColor = HALLOWEEN ? '#ff8a1f' : '#ff8a4c'
       ctx.shadowBlur = 10
       ctx.beginPath()
       ctx.moveTo(0, -7.5)

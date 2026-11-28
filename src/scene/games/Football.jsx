@@ -17,7 +17,7 @@ const BALL_R = 0.3
 const BALL_SPOT = [CX, BALL_R + 0.05, -52]
 const KEEPER_Z = z1 + 0.6
 const DURATION = 60
-const WHITE = '#e9e6f5'
+const WHITE = '#ece8de'
 
 // Estado del reto (fuera de React: se toca cada frame)
 const match = { goalLock: false, resetAt: 0, outSince: 0, countdownT: 0, endT: 0, celebrate: 0, followUntil: 0, react: false, dive: null }
@@ -248,7 +248,7 @@ function BallModel() {
     <group>
       <mesh castShadow>
         <icosahedronGeometry args={[BALL_R, 2]} />
-        <meshStandardMaterial color="#f4f2fb" flatShading roughness={0.5} />
+        <meshStandardMaterial color="#f6f3ec" flatShading roughness={0.5} />
       </mesh>
       {patches.map((n, i) => {
         o.position.copy(n).multiplyScalar(BALL_R * 0.985)
@@ -377,7 +377,7 @@ function CornerFlag({ x, z }) {
     <group position={[x, 0, z]}>
       <mesh position-y={0.6}>
         <cylinderGeometry args={[0.025, 0.025, 1.2, 6]} />
-        <meshStandardMaterial color="#e9e6f5" />
+        <meshStandardMaterial color="#ece8de" />
       </mesh>
       <group ref={flag} position-y={1.08}>
         <mesh position-x={0.18}>
@@ -394,7 +394,7 @@ function Goal({ onGoal }) {
     <meshBasicMaterial color="#ffffff" wireframe transparent opacity={0.32} />
   )
   const back = z1 - GD
-  const postMat = <meshStandardMaterial color="#f4f2fb" roughness={0.3} metalness={0.2} />
+  const postMat = <meshStandardMaterial color="#f6f3ec" roughness={0.3} metalness={0.2} />
   return (
     <group>
       <RigidBody type="fixed" colliders={false} name="post">
@@ -484,7 +484,7 @@ function Fence() {
             <group position={[cx, 0, cz]} rotation-y={rot}>
               <mesh position-y={0.45} castShadow>
                 <boxGeometry args={[0.06, 0.12, len]} />
-                <meshStandardMaterial color="#e9e6f5" />
+                <meshStandardMaterial color="#ece8de" />
               </mesh>
               <mesh position-y={0.22}>
                 <boxGeometry args={[0.05, 0.08, len]} />
@@ -493,7 +493,7 @@ function Fence() {
               {Array.from({ length: posts + 1 }, (_, k) => (
                 <mesh key={k} position={[0, 0.27, -len / 2 + (len / posts) * k]}>
                   <boxGeometry args={[0.09, 0.54, 0.09]} />
-                  <meshStandardMaterial color="#cfcbe0" />
+                  <meshStandardMaterial color="#d9d4c8" />
                 </mesh>
               ))}
             </group>
@@ -523,12 +523,12 @@ function Floodlights() {
         <group key={`${x}${z}`} position={[x, 0, z]}>
           <mesh position-y={3.6} castShadow>
             <cylinderGeometry args={[0.09, 0.14, 7.2, 8]} />
-            <meshStandardMaterial color="#3a3650" />
+            <meshStandardMaterial color="#3a3730" />
           </mesh>
           <group position-y={7.3} rotation-y={Math.atan2(CX - x, -54 - z)} rotation-x={0}>
             <mesh>
               <boxGeometry args={[1.2, 0.6, 0.2]} />
-              <meshStandardMaterial color="#2a2738" />
+              <meshStandardMaterial color="#2b2924" />
             </mesh>
             {[-0.35, 0, 0.35].map((dx) => (
               <mesh key={dx} position={[dx, 0, 0.11]}>
@@ -539,7 +539,7 @@ function Floodlights() {
           </group>
         </group>
       ))}
-      {high && <pointLight position={[CX, 7, -53]} intensity={34} distance={30} decay={1.2} color="#e9eaff" />}
+      {high && <pointLight position={[CX, 7, -53]} intensity={34} distance={30} decay={1.2} color="#f0ece2" />}
     </group>
   )
 }
@@ -560,7 +560,7 @@ function Bleachers() {
   )
   useLayoutEffect(() => {
     const c = new Color()
-    const shirts = [theme.accent, '#f472b6', '#86efac', '#f5b84a', '#7dd3fc', '#e9e6f5']
+    const shirts = [theme.accent, '#f472b6', '#86efac', '#f5b84a', '#7dd3fc', '#ece8de']
     const skins = ['#e3b892', '#c68a5e', '#8d5a3c', '#f1d0b0']
     fans.forEach((f, i) => {
       bodies.current.setColorAt(i, c.set(shirts[i % shirts.length]))
@@ -593,7 +593,7 @@ function Bleachers() {
           <group key={row}>
             <mesh position={[x1 - 1.6 - row * 0.9, 0.15 + row * 0.2, -52]} receiveShadow castShadow>
               <boxGeometry args={[0.9, 0.3 + row * 0.4, 16]} />
-              <meshStandardMaterial color={row % 2 ? '#4a4560' : '#3d3852'} />
+              <meshStandardMaterial color={row % 2 ? '#55524a' : '#3d3a33'} />
             </mesh>
             <CuboidCollider args={[0.45, 0.15 + row * 0.2, 8]} position={[x1 - 1.6 - row * 0.9, 0.15 + row * 0.2, -52]} />
           </group>

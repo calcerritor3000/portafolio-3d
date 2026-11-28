@@ -82,7 +82,7 @@ export default function ProjectBoard({ project: p, position }) {
         <Label fontSize={0.32} anchorX="left" anchorY="top" position={[textX, 1.04, 0]} maxWidth={textW}>
           {p.title}
         </Label>
-        <Label weight="regular" fontSize={0.135} color="#cfcbe0" anchorX="left" anchorY="top" lineHeight={1.4} position={[textX, 0.56, 0]} maxWidth={textW}>
+        <Label weight="regular" fontSize={0.135} color="#d9d4c8" anchorX="left" anchorY="top" lineHeight={1.4} position={[textX, 0.56, 0]} maxWidth={textW}>
           {p.summary}
         </Label>
         <Label weight="mono" fontSize={0.105} color={theme.textMuted} anchorX="left" anchorY="bottom" position={[textX, -0.98, 0]} maxWidth={textW} lineHeight={1.4}>
@@ -108,7 +108,7 @@ function PlaceholderScreen() {
   return (
     <mesh>
       <planeGeometry args={[SCREEN_W, SCREEN_H]} />
-      <meshBasicMaterial color="#1f1a2b" />
+      <meshBasicMaterial color="#1c1b17" />
     </mesh>
   )
 }
@@ -132,11 +132,11 @@ function ArtScreen({ project: p }) {
     c.height = 400
     const g = c.getContext('2d')
     const grad = g.createLinearGradient(0, 0, 640, 400)
-    grad.addColorStop(0, '#221b36')
-    grad.addColorStop(1, '#141020')
+    grad.addColorStop(0, '#24231f')
+    grad.addColorStop(1, '#1c1b17')
     g.fillStyle = grad
     g.fillRect(0, 0, 640, 400)
-    g.strokeStyle = 'rgba(139,139,255,0.12)'
+    g.strokeStyle = 'rgba(255, 138, 76,0.12)'
     for (let x = 0; x < 640; x += 32) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 400); g.stroke() }
     for (let y = 0; y < 400; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(640, y); g.stroke() }
     const cx = 200
@@ -146,16 +146,16 @@ function ArtScreen({ project: p }) {
       const s = 14
       let seed = 7
       const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280)
-      g.fillStyle = '#e8e6f2'
+      g.fillStyle = '#f3f0e8'
       g.fillRect(cx - 120, cy - 120, 240, 240)
-      g.fillStyle = '#141020'
+      g.fillStyle = '#1c1b17'
       for (let i = 0; i < 15; i++) for (let j = 0; j < 15; j++) if (rnd() > 0.52) g.fillRect(cx - 105 + i * s, cy - 105 + j * s, s, s)
       ;[[0, 0], [10, 0], [0, 10]].forEach(([i, j]) => {
-        g.fillStyle = '#141020'
+        g.fillStyle = '#1c1b17'
         g.fillRect(cx - 105 + i * s, cy - 105 + j * s, s * 5, s * 5)
-        g.fillStyle = '#e8e6f2'
+        g.fillStyle = '#f3f0e8'
         g.fillRect(cx - 105 + (i + 1) * s, cy - 105 + (j + 1) * s, s * 3, s * 3)
-        g.fillStyle = '#8b8bff'
+        g.fillStyle = '#ff8a4c'
         g.fillRect(cx - 105 + (i + 2) * s, cy - 105 + (j + 2) * s, s, s)
       })
     } else if (p.art === 'map') {
@@ -167,20 +167,20 @@ function ArtScreen({ project: p }) {
       ;[[150, 240, '#f87171'], [230, 130, '#f5b84a'], [290, 210, '#f87171']].forEach(([x, y, col]) => {
         g.fillStyle = col
         g.beginPath(); g.arc(x, y - 22, 18, Math.PI, 0); g.lineTo(x, y); g.closePath(); g.fill()
-        g.fillStyle = '#141020'; g.beginPath(); g.arc(x, y - 24, 7, 0, Math.PI * 2); g.fill()
+        g.fillStyle = '#1c1b17'; g.beginPath(); g.arc(x, y - 24, 7, 0, Math.PI * 2); g.fill()
       })
     } else {
-      g.strokeStyle = '#e8e6f2'
+      g.strokeStyle = '#f3f0e8'
       g.lineWidth = 10
       g.beginPath(); g.arc(cx, cy, 100, 0, Math.PI * 2); g.stroke()
       g.lineWidth = 8
       g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx, cy - 70); g.moveTo(cx, cy); g.lineTo(cx + 50, cy + 20); g.stroke()
-      g.fillStyle = '#8b8bff'; g.beginPath(); g.arc(cx, cy, 10, 0, Math.PI * 2); g.fill()
+      g.fillStyle = '#ff8a4c'; g.beginPath(); g.arc(cx, cy, 10, 0, Math.PI * 2); g.fill()
     }
-    g.fillStyle = '#e8e6f2'
+    g.fillStyle = '#f3f0e8'
     g.font = '700 34px Inter, system-ui, sans-serif'
     g.fillText(p.title, 360, 170, 260)
-    g.fillStyle = '#9a96b0'
+    g.fillStyle = '#c2bdb0'
     g.font = '400 20px Inter, system-ui, sans-serif'
     p.tech.slice(0, 4).forEach((t, i) => g.fillText(t, 360, 215 + i * 30))
     const tex = new CanvasTexture(c)

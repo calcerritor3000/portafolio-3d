@@ -285,7 +285,7 @@ function LaneMesh() {
           <group key={s}>
             <mesh position={[X + s * (half + 0.42), 0.18, midZ]} castShadow receiveShadow>
               <boxGeometry args={[0.12, 0.36, length]} />
-              <meshStandardMaterial color="#2f2a3d" />
+              <meshStandardMaterial color="#2f2c26" />
             </mesh>
             <mesh position={[X + s * (half + 0.42), 0.37, midZ]} rotation-x={-Math.PI / 2}>
               <planeGeometry args={[0.1, length]} />
@@ -320,7 +320,7 @@ function LaneMesh() {
         <CuboidCollider args={[half + 0.6, 0.2, 2.6]} position={[X, 2.6, BACK_Z + 2.2]} />
         <mesh position={[X, 1.25, BACK_Z + 0.4]}>
           <boxGeometry args={[half * 2 + 1, 0.3, 0.9]} />
-          <meshStandardMaterial color="#2f2a3d" />
+          <meshStandardMaterial color="#2f2c26" />
         </mesh>
         <mesh position={[X, 1.12, BACK_Z + 0.86]}>
           <planeGeometry args={[half * 2 + 1, 0.05]} />

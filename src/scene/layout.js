@@ -63,8 +63,8 @@ export function mulberry32(seed) {
 
 // Puntos del minimapa / viaje rápido (x, z = dónde aparece el jugador)
 export const POIS = [
-  { id: 'room', label: 'Habitación', x: 0, z: 1.2, color: '#e8e6f2' },
-  { id: 'plaza', label: 'Plaza', x: 0, z: -15.5, color: '#8b8bff' },
+  { id: 'room', label: 'Habitación', x: 0, z: 1.2, color: '#f3f0e8' },
+  { id: 'plaza', label: 'Plaza', x: 0, z: -15.5, color: '#ff8a4c' },
   { id: 'links', label: 'Enlaces y contacto', x: -15.5, z: -16.5, color: '#86efac' },
   { id: 'projects', label: 'Proyectos', x: 15.75, z: -16.5, color: '#f5b84a' },
   { id: 'campfire', label: 'Hoguera', x: -6.8, z: -8.8, color: '#ff9a3c' },

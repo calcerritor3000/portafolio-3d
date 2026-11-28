@@ -41,7 +41,7 @@ export default function Avatar({ limbs }) {
             </RoundedBox>
             <mesh position={[0, -0.8, 0.05]}>
               <boxGeometry args={[0.22, 0.03, 0.33]} />
-              <meshStandardMaterial color="#f4f2fb" />
+              <meshStandardMaterial color="#f6f3ec" />
             </mesh>
           </group>
         ))}
@@ -60,7 +60,7 @@ export default function Avatar({ limbs }) {
         {[-0.06, 0.06].map((x) => (
           <mesh key={x} position={[x, 1.24, 0.165]}>
             <boxGeometry args={[0.015, 0.14, 0.015]} />
-            <meshStandardMaterial color="#f4f2fb" />
+            <meshStandardMaterial color="#f6f3ec" />
           </mesh>
         ))}
         {/* Iniciales en el pecho */}

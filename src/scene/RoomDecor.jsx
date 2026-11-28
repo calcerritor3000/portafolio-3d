@@ -64,11 +64,11 @@ function DeskLamp() {
     <group position={[-3.45, 0.77, -4.15]}>
       <mesh position-y={0.02}>
         <cylinderGeometry args={[0.09, 0.1, 0.03, 12]} />
-        <meshStandardMaterial color="#2a2738" />
+        <meshStandardMaterial color="#2b2924" />
       </mesh>
       <mesh position={[0.05, 0.2, 0]} rotation-z={-0.35}>
         <cylinderGeometry args={[0.012, 0.012, 0.38, 6]} />
-        <meshStandardMaterial color="#2a2738" />
+        <meshStandardMaterial color="#2b2924" />
       </mesh>
       <mesh position={[0.17, 0.4, 0.05]} rotation={[0.5, 0, -1.2]}>
         <coneGeometry args={[0.08, 0.13, 12, 1, true]} />
@@ -87,7 +87,7 @@ function Headphones() {
     <group position={[-2.95, 0.8, -3.75]} rotation-x={-Math.PI / 2}>
       <mesh>
         <torusGeometry args={[0.11, 0.015, 6, 16, Math.PI]} />
-        <meshStandardMaterial color="#2a2738" />
+        <meshStandardMaterial color="#2b2924" />
       </mesh>
       {[-1, 1].map((s) => (
         <mesh key={s} position={[s * 0.11, 0, 0]} rotation-x={Math.PI / 2}>
@@ -104,7 +104,7 @@ function Speaker() {
     <group position={[-1.15, 0.77, -4.2]}>
       <mesh position-y={0.12} castShadow>
         <boxGeometry args={[0.14, 0.24, 0.14]} />
-        <meshStandardMaterial color="#2a2738" />
+        <meshStandardMaterial color="#2b2924" />
       </mesh>
       {[0.17, 0.07].map((y, i) => (
         <mesh key={y} position={[0, y, 0.071]}>
@@ -134,24 +134,24 @@ function Clock() {
     <group position={[-4.05, 1.95, -R + 0.03]}>
       <mesh rotation-x={Math.PI / 2}>
         <cylinderGeometry args={[0.22, 0.22, 0.04, 24]} />
-        <meshStandardMaterial color="#2a2738" />
+        <meshStandardMaterial color="#2b2924" />
       </mesh>
       <mesh position-z={0.021}>
         <circleGeometry args={[0.19, 24]} />
-        <meshStandardMaterial color="#f4f2fb" />
+        <meshStandardMaterial color="#f6f3ec" />
       </mesh>
       {Array.from({ length: 12 }, (_, i) => {
         const a = (i / 12) * Math.PI * 2
         return (
           <mesh key={i} position={[Math.sin(a) * 0.16, Math.cos(a) * 0.16, 0.024]} rotation-z={-a}>
             <planeGeometry args={[0.012, i % 3 ? 0.02 : 0.04]} />
-            <meshBasicMaterial color="#2a2738" />
+            <meshBasicMaterial color="#2b2924" />
           </mesh>
         )
       })}
       {[
-        [hour, 0.09, 0.016, '#2a2738'],
-        [minute, 0.14, 0.01, '#2a2738'],
+        [hour, 0.09, 0.016, '#2b2924'],
+        [minute, 0.14, 0.01, '#2b2924'],
         [second, 0.15, 0.004, '#e11d48'],
       ].map(([ref, len, w, c], i) => (
         <group key={i} ref={ref} position-z={0.026 + 0.002 * i}>
@@ -194,8 +194,8 @@ function LedStrip() {
 // Cuadros abstractos (formas geométricas, sin ilustraciones de terceros)
 function Posters() {
   const art = [
-    { z: -2.6, bg: '#2b2440', shapes: [['circle', 0, 0.12, 0.22, '#f5b84a'], ['tri', -0.1, -0.2, 0.2, theme.accent], ['box', 0.15, -0.25, 0.14, '#f472b6']] },
-    { z: 2.9, bg: '#1d2b3a', shapes: [['box', -0.12, 0.15, 0.2, '#7dd3fc'], ['circle', 0.12, -0.05, 0.16, '#86efac'], ['tri', 0, -0.3, 0.16, '#f4f2fb']] },
+    { z: -2.6, bg: '#2b2924', shapes: [['circle', 0, 0.12, 0.22, '#f5b84a'], ['tri', -0.1, -0.2, 0.2, theme.accent], ['box', 0.15, -0.25, 0.14, '#f472b6']] },
+    { z: 2.9, bg: '#1d2b3a', shapes: [['box', -0.12, 0.15, 0.2, '#7dd3fc'], ['circle', 0.12, -0.05, 0.16, '#86efac'], ['tri', 0, -0.3, 0.16, '#f6f3ec']] },
   ]
   return art.map((a) => (
     <group key={a.z} position={[-R + 0.03, 1.55, a.z]} rotation-y={Math.PI / 2}>
@@ -221,7 +221,7 @@ function Curtains() {
   return [-0.5, 1.7].map((z) => (
     <mesh key={z} position={[-R + 0.08, 1.45, z]} castShadow>
       <boxGeometry args={[0.06, 1.5, 0.42]} />
-      <meshStandardMaterial color="#5b4a8a" />
+      <meshStandardMaterial color="#8c4a2f" />
     </mesh>
   ))
 }
@@ -248,7 +248,7 @@ function FloatingShelf() {
       <group position={[0, 0.02, 0.05]}>
         <mesh position-y={0.03}>
           <boxGeometry args={[0.1, 0.05, 0.1]} />
-          <meshStandardMaterial color="#2a2738" />
+          <meshStandardMaterial color="#2b2924" />
         </mesh>
         <mesh position-y={0.1}>
           <cylinderGeometry args={[0.012, 0.012, 0.09, 6]} />
@@ -259,7 +259,7 @@ function FloatingShelf() {
           <meshStandardMaterial color="#f5b84a" metalness={0.8} roughness={0.25} />
         </mesh>
       </group>
-      {['#e07a5f', '#81b29a', '#8b8bff'].map((c, i) => (
+      {['#e07a5f', '#81b29a', '#ff8a4c'].map((c, i) => (
         <mesh key={c} position={[0, 0.1, 0.35 + i * 0.07]} rotation-x={i === 2 ? 0.3 : 0}>
           <boxGeometry args={[0.16, 0.17, 0.05]} />
           <meshStandardMaterial color={c} />
@@ -272,7 +272,7 @@ function FloatingShelf() {
 function CorkBoard() {
   const notes = [
     [-0.35, 0.18, '#f5b84a'], [-0.05, 0.22, '#86efac'], [0.3, 0.15, '#f472b6'],
-    [-0.25, -0.15, '#7dd3fc'], [0.12, -0.12, '#f4f2fb'], [0.38, -0.2, '#f5b84a'],
+    [-0.25, -0.15, '#7dd3fc'], [0.12, -0.12, '#f6f3ec'], [0.38, -0.2, '#f5b84a'],
   ]
   return (
     <group position={[R - 0.03, 1.6, -0.6]} rotation-y={-Math.PI / 2}>
@@ -327,7 +327,7 @@ function Guitar() {
       {[-0.015, 0.015].map((x) => (
         <mesh key={x} position={[x, 0.85, 0.065]}>
           <planeGeometry args={[0.004, 1.2]} />
-          <meshBasicMaterial color="#e9e6f5" />
+          <meshBasicMaterial color="#ece8de" />
         </mesh>
       ))}
     </group>
@@ -339,12 +339,12 @@ function TrashBin() {
     <group position={[-0.95, 0, -3.95]}>
       <mesh position-y={0.18} castShadow>
         <cylinderGeometry args={[0.17, 0.14, 0.36, 12, 1, true]} />
-        <meshStandardMaterial color="#3a3650" side={2} />
+        <meshStandardMaterial color="#3a3730" side={2} />
       </mesh>
       {[[0.04, 0.3], [-0.05, 0.27], [0.25, 0.06]].map(([x, y], i) => (
         <mesh key={i} position={[x, y, i === 2 ? 0.2 : 0]}>
           <icosahedronGeometry args={[0.06, 0]} />
-          <meshStandardMaterial color="#f4f2fb" flatShading />
+          <meshStandardMaterial color="#f6f3ec" flatShading />
         </mesh>
       ))}
     </group>
@@ -359,7 +359,7 @@ function Beanbag() {
       </RigidBody>
       <mesh position-y={0.3} scale={[1, 0.62, 1]} castShadow>
         <icosahedronGeometry args={[0.55, 2]} />
-        <meshStandardMaterial color="#3d3470" flatShading />
+        <meshStandardMaterial color="#3f4f3d" flatShading />
       </mesh>
     </group>
   )
@@ -375,7 +375,7 @@ function Slippers() {
 }
 
 function BookStack() {
-  return ['#8b8bff', '#e07a5f', '#f2cc8f', '#81b29a'].map((c, i) => (
+  return ['#ff8a4c', '#e07a5f', '#f2cc8f', '#81b29a'].map((c, i) => (
     <mesh key={c} position={[1.45, 0.04 + i * 0.07, -3.95]} rotation-y={i * 0.25} castShadow>
       <boxGeometry args={[0.32, 0.065, 0.24]} />
       <meshStandardMaterial color={c} />
@@ -440,7 +440,7 @@ function Cat() {
           </mesh>
         </group>
         <Billboard>
-          <Label ref={z} fontSize={0.12} color="#cfcbe0">
+          <Label ref={z} fontSize={0.12} color="#d9d4c8">
             z
           </Label>
         </Billboard>
@@ -481,7 +481,7 @@ function RubberBall() {
       </mesh>
       <mesh rotation-x={Math.PI / 2}>
         <torusGeometry args={[0.172, 0.012, 4, 20]} />
-        <meshStandardMaterial color="#f4f2fb" />
+        <meshStandardMaterial color="#f6f3ec" />
       </mesh>
     </RigidBody>
   )

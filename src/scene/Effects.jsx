@@ -126,7 +126,7 @@ export default function Effects() {
       <AimArrow />
       <instancedMesh ref={dustMesh} args={[undefined, undefined, DUST]} frustumCulled={false}>
         <icosahedronGeometry args={[1, 0]} />
-        <meshStandardMaterial color="#b9b2cf" transparent opacity={0.55} flatShading />
+        <meshStandardMaterial color="#c9c2b2" transparent opacity={0.55} flatShading />
       </instancedMesh>
       <instancedMesh ref={confettiMesh} args={[undefined, undefined, CONFETTI]} frustumCulled={false}>
         <planeGeometry args={[0.12, 0.2]} />
