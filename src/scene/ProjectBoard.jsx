@@ -1,4 +1,4 @@
-import { Suspense, useMemo, useRef } from 'react'
+import { Suspense, useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { useTexture } from '@react-three/drei'
 import { CanvasTexture, SRGBColorSpace } from 'three'
@@ -71,7 +71,7 @@ export default function ProjectBoard({ project: p, position }) {
             </mesh>
           </group>
           <Label weight="regular" fontSize={0.09} color={theme.textMuted} position={[0, -SCREEN_H / 2 - 0.2, 0]}>
-            {p.image ? 'Captura real de la demo' : 'Ilustración'}
+            {p.image ? 'Captura real de la demo' : p.logo ? 'Logo del canal' : 'Ilustración'}
           </Label>
         </group>
 
@@ -196,8 +196,27 @@ function ArtScreen({ project: p }) {
     p.tech.slice(0, 4).forEach((t, i) => g.fillText(t, 360, 215 + i * 30))
     const tex = new CanvasTexture(c)
     tex.colorSpace = SRGBColorSpace
+    tex.userData.paint = (img) => {
+      // Sustituye la ilustración por el logo, recortado en círculo para quitar el fondo de la imagen
+      const r = 118
+      g.fillStyle = '#24231f'
+      g.fillRect(cx - 160, 0, 320, 400)
+      g.save()
+      g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.clip()
+      const s = (r * 2) / Math.min(img.width, img.height)
+      g.drawImage(img, cx - (img.width * s) / 2, cy - (img.height * s) / 2, img.width * s, img.height * s)
+      g.restore()
+      tex.needsUpdate = true
+    }
     return tex
   }, [p])
+
+  useEffect(() => {
+    if (!p.logo) return
+    const img = new Image()
+    img.onload = () => texture.userData.paint(img)
+    img.src = p.logo
+  }, [p.logo, texture])
   return (
     <mesh>
       <planeGeometry args={[SCREEN_W, SCREEN_H]} />

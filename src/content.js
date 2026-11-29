@@ -91,6 +91,7 @@ export const projects = [
     code: null,
     note: 'Más de 35 vídeos publicados',
     art: 'video',
+    logo: import.meta.env.BASE_URL + 'projects/menteloca-logo.png', // logo del canal, recortado en círculo en el cartel
   },
 ]
 
