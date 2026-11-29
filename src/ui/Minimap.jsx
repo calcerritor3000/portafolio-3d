@@ -123,7 +123,7 @@ function paintStatic(ctx) {
   }
   zone(-4.6, 4.6, -4.6, 4.6, 'rgba(233,228,216,0.4)', 'rgba(255,255,255,0.6)')
   zone(-22.5, -8.5, -30, -17, 'rgba(134,239,172,0.14)', 'rgba(134,239,172,0.5)')
-  zone(8.5, 23, -30, -17, 'rgba(245,184,74,0.14)', 'rgba(245,184,74,0.5)')
+  zone(8.5, 23, -37.3, -17, 'rgba(245,184,74,0.14)', 'rgba(245,184,74,0.5)')
   zone(PITCH.x1, PITCH.x2, PITCH.z1, PITCH.z2, 'rgba(74,222,128,0.28)', 'rgba(74,222,128,0.7)')
   // Líneas del campo
   ctx.strokeStyle = 'rgba(255,255,255,0.35)'
@@ -165,7 +165,7 @@ function paintStatic(ctx) {
   icon('room', 0, 0)
   icon('plaza', PLAZA[0], PLAZA[1])
   icon('links', -15.5, -23.5)
-  icon('projects', 15.75, -23.5)
+  icon('projects', 15.75, -27)
   icon('campfire', CAMPFIRE[0], CAMPFIRE[1])
   icon('pond', POND[0], POND[1])
   icon('football', (PITCH.x1 + PITCH.x2) / 2, (PITCH.z1 + PITCH.z2) / 2)

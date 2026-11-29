@@ -15,6 +15,7 @@ export const PROJECTS_AT = [
   [19.5, -19.5],
   [12, -27.5],
   [19.5, -27.5],
+  [15.75, -35.5],
 ]
 
 // Medio campo de fútbol: portería al fondo (−z), entrada por el lado cercano
@@ -31,7 +32,7 @@ const rects = [
   [-9.2, -5.2, -23.4, -20.6],
   [5.2, 9.2, -23.4, -20.6],
   [-22.8, -8.2, -30.6, -16.6], // enlaces
-  [8.2, 23.4, -30.6, -16.6], // proyectos
+  [8.2, 23.4, -37.6, -16.6], // proyectos (3 filas de carteles)
   [-1.5, 1.5, -39, -26.5], // camino a minijuegos
   [-15.5, 15.5, -40.4, -37.6], // cruce
   [-26.5, -4.8, -69, -39.5], // fútbol + gradas + marcador
@@ -76,7 +77,7 @@ export const POIS = [
 // Zona en la que está el jugador (para el logro de explorador)
 export function zoneAt(x, z) {
   if (x > -22.8 && x < -8.2 && z > -30.6 && z < -16.6) return 'zone-links'
-  if (x > 8.2 && x < 23.4 && z > -30.6 && z < -16.6) return 'zone-projects'
+  if (x > 8.2 && x < 23.4 && z > -37.6 && z < -16.6) return 'zone-projects'
   if (x > PITCH.x1 && x < PITCH.x2 && z > PITCH.z1 && z < PITCH.z2) return 'zone-football'
   if (Math.abs(x - LANE.x) < 2.5 && z > LANE.z1 && z < LANE.z2) return 'zone-bowling'
   if (Math.hypot(x - CAMPFIRE[0], z - CAMPFIRE[1]) < 4) return 'zone-campfire'

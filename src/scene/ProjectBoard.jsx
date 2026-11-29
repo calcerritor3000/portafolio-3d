@@ -46,7 +46,7 @@ export default function ProjectBoard({ project: p, position }) {
   })
 
   const actions = [
-    p.demo && { key: 'E', label: 'Probar demo', run: () => openUrl(p.demo) },
+    p.demo && { key: 'E', label: p.demoLabel ?? 'Probar demo', run: () => openUrl(p.demo) },
     p.code && { key: p.demo ? 'R' : 'E', label: 'Ver código', run: () => openUrl(p.code) },
   ].filter(Boolean)
 
@@ -71,7 +71,7 @@ export default function ProjectBoard({ project: p, position }) {
             </mesh>
           </group>
           <Label weight="regular" fontSize={0.09} color={theme.textMuted} position={[0, -SCREEN_H / 2 - 0.2, 0]}>
-            {p.image ? 'Captura real de la demo' : 'Ilustración · sin captura disponible'}
+            {p.image ? 'Captura real de la demo' : 'Ilustración'}
           </Label>
         </group>
 
@@ -169,6 +169,17 @@ function ArtScreen({ project: p }) {
         g.beginPath(); g.arc(x, y - 22, 18, Math.PI, 0); g.lineTo(x, y); g.closePath(); g.fill()
         g.fillStyle = '#1c1b17'; g.beginPath(); g.arc(x, y - 24, 7, 0, Math.PI * 2); g.fill()
       })
+    } else if (p.art === 'video') {
+      // Botón de reproducir + onda de voz (narración generada)
+      g.fillStyle = '#ff8a4c'
+      g.beginPath(); g.roundRect(cx - 110, cy - 90, 220, 150, 28); g.fill()
+      g.fillStyle = '#1c1b17'
+      g.beginPath(); g.moveTo(cx - 28, cy - 50); g.lineTo(cx + 42, cy - 15); g.lineTo(cx - 28, cy + 20); g.closePath(); g.fill()
+      g.fillStyle = '#f3f0e8'
+      for (let i = 0; i < 17; i++) {
+        const h = 10 + Math.abs(Math.sin(i * 1.7)) * 34
+        g.fillRect(cx - 110 + i * 13.5, cy + 108 - h / 2, 7, h)
+      }
     } else {
       g.strokeStyle = '#f3f0e8'
       g.lineWidth = 10

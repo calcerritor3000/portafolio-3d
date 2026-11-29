@@ -113,7 +113,7 @@ function Paths() {
       </mesh>
       {/* Zonas de enlaces y proyectos */}
       <Flat position={[-15.5, -23.5]} size={[14, 13]} color={theme.zone} y={0.008} />
-      <Flat position={[15.75, -23.5]} size={[14.5, 13]} color={theme.zone} y={0.008} />
+      <Flat position={[15.75, -27.15]} size={[14.5, 20.3]} color={theme.zone} y={0.008} />
       <group rotation-x={-Math.PI / 2}>
         <Label position={[-15.5, 16.4, 0.03]} fontSize={0.55} letterSpacing={0.1} color={theme.textMuted}>
           ENLACES Y CONTACTO

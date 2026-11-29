@@ -80,6 +80,18 @@ export const projects = [
     note: 'Código privado (proyecto de empresa)',
     art: 'clock',
   },
+  {
+    id: 'menteloca',
+    kind: 'Canal de YouTube · IA generativa · 2026',
+    title: 'MenteLoca',
+    summary: 'Canal de divulgación (ciencia, tecnología y curiosidades) producido con un flujo de IA generativa que he montado yo: guion, voz, imágenes y montaje.',
+    tech: ['ChatGPT', 'Claude', 'ElevenLabs', 'DALL·E', 'Prompt engineering'],
+    demo: 'https://www.youtube.com/@MenteLoca-y4z',
+    demoLabel: 'Ver el canal',
+    code: null,
+    note: 'Más de 35 vídeos publicados',
+    art: 'video',
+  },
 ]
 
 // Avatar: si algún día tienes un modelo .glb propio (low-poly, comprimido con Draco), pon su ruta en modelUrl.
