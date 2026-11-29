@@ -8,21 +8,10 @@ export const profile = {
   role: 'Desarrollador de Aplicaciones Multiplataforma',
   location: 'Paiporta, Valencia',
   status: 'Disponible para incorporación inmediata',
-  tagline: 'Hola, soy Jorge. Creo software que funciona.',
-  bio: 'Técnico en Desarrollo de Aplicaciones con experiencia en programación, bases de datos y redes. Me motivan los proyectos tecnológicos, aprendo rápido y me importa el trabajo bien hecho.',
-  facts: ['DAM · ciclo terminado en 2026', 'Inglés B1 (Trinity)', 'Máster en IA · en curso'],
-  code: [
-    'const jorge = {',
-    "  rol: 'Desarrollador DAM',",
-    "  ciudad: 'Valencia',",
-    '  stack: [',
-    "    'React', 'TypeScript',",
-    "    'Node.js', 'React Native',",
-    '  ],',
-    '  disponible: true,',
-    "  buscando: 'mi primer equipo',",
-    '}',
-  ],
+  tagline: 'Hago apps móviles y web, y las publico.',
+  bio: 'Terminé DAM en 2026 después de tres prácticas en empresa. He publicado Taskorit, una app de tareas para Android, iOS y web, y ahora estudio un máster en IA. Uso la IA para ir más rápido, pero reviso cada cambio y las decisiones son mías.',
+  // Pizarra "Ahora mismo" de la habitación (datos reales, actualizados en noviembre de 2026)
+  facts: ['// ahora mismo', 'Estudiando: máster en IA (Big School)', 'Último proyecto: MenteLoca', 'Busco: mi primer puesto como desarrollador'],
 }
 
 export const links = {
@@ -47,6 +36,7 @@ export const projects = [
     demo: 'https://gestor-tareas.expo.app/',
     image: import.meta.env.BASE_URL + 'projects/taskorit.jpg', // captura real de la demo
     code: 'https://github.com/calcerritor3000/gestor-tareas',
+    decision: 'Decisión clave: los datos se quedan en el dispositivo, sin cuentas ni servidor. No hay sincronización, pero nadie tiene que registrarse.',
   },
   {
     id: 'qr',
@@ -57,6 +47,7 @@ export const projects = [
     demo: null,
     code: 'https://github.com/calcerritor3000/App-QR',
     art: 'qr',
+    decision: 'Decisión clave: las reseñas de 4-5 estrellas van a Google y las de 1-3 a un formulario interno, para que el restaurante se entere antes.',
     note: 'Aún no desplegado: se ejecuta en local',
   },
   {

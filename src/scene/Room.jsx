@@ -64,20 +64,20 @@ export default function Room() {
         <Solid position={[-2.4, 1.3, -4.22]} size={[1.3, 0.76, 0.05]} color="#2b2924" collider={false} />
         <mesh position={[-2.4, 1.3, -4.19]}>
           <planeGeometry args={[1.22, 0.68]} />
-          <meshBasicMaterial color="#110e1c" />
+          <meshBasicMaterial color="#1c1b17" />
         </mesh>
         <group position={[-2.4, 1.3, -4.185]}>
           <Label weight="mono" fontSize={0.05} color={theme.textMuted} anchorX="left" position={[-0.56, 0.27, 0]}>
-            jorge.ts
+            taskorit · en producción
           </Label>
           <Label fontSize={0.1} anchorX="left" position={[-0.54, 0.08, 0]} maxWidth={1.1}>
-            Hola, soy Jorge.
+            Soy Jorge.
           </Label>
           <Label weight="regular" fontSize={0.065} color={theme.accent} anchorX="left" position={[-0.54, -0.06, 0]} maxWidth={1.1}>
-            Creo software que funciona.
+            Hago apps y las publico.
           </Label>
           <Label weight="mono" fontSize={0.045} color="#86efac" anchorX="left" position={[-0.54, -0.22, 0]}>
-            disponible: true
+            busco mi primer puesto
           </Label>
         </group>
         {/* Teclado, portátil y taza */}
@@ -113,7 +113,7 @@ export default function Room() {
         </mesh>
         <group position={[2.7, 1.88, -R + 0.06]}>
           {profile.facts.map((f, i) => (
-            <Label key={f} weight="regular" fontSize={0.1} position={[0, 0.25 - i * 0.24, 0]} maxWidth={1.75}>
+            <Label key={f} weight={i === 0 ? 'mono' : 'regular'} color={i === 0 ? theme.accent : theme.text} fontSize={i === 0 ? 0.095 : 0.088} position={[0, 0.3 - i * 0.2, 0]} maxWidth={1.75}>
               {f}
             </Label>
           ))}

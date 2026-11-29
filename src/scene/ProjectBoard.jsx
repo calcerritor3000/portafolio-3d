@@ -97,7 +97,7 @@ export default function ProjectBoard({ project: p, position }) {
         position={[position[0], 1, position[2] + 1.8]}
         size={[2.2, 1, 0.9]}
         title={p.title}
-        subtitle={p.note ?? p.kind}
+        subtitle={p.decision ?? p.note ?? p.kind}
         actions={actions}
       />
     </group>
